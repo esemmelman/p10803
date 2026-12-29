@@ -19,10 +19,10 @@ button:disabled{opacity:.35;cursor:default}
 #sentence .target{background:#ffe186}
 #sentence button:is(:hover,:focus-visible){color:#00685d;text-decoration:underline;text-decoration-thickness:.055em}
 output{display:block;font-size:clamp(26px,3vw,44px);min-height:1.6em;margin-top:24px;color:#12675b}
-nav{margin:24px auto 0;max-width:680px}
+nav{margin:24px auto 0;max-width:820px}
 [hidden]{display:none}
 p{font-weight:400}
-@media(max-width:540px){nav,header{font-size:14px}p{font-size:16px}}
+@media(max-width:700px){nav{display:grid;grid-template-columns:1fr 1fr}#prev{grid-row:2}#next{grid-area:2/2}nav,header{font-size:14px}p{font-size:16px}}
 </style>
 <main>
 <header><span>Spanish · Page 108</span><span id="count"></span></header>
@@ -31,9 +31,9 @@ p{font-weight:400}
 <div id="intro"><h1 lang="es">Arte y música</h1><p>Listen in Spanish. Hover over or tap any word to hear it in English.</p><button id="start">▶ Start practice</button></div>
 <div id="lesson" hidden><div id="sentence" lang="es"></div><output></output></div>
 </section>
-<nav hidden><button id="prev">← Back</button><button id="play">▶ Replay</button><button id="next">Next →</button></nav>
+<nav hidden><button id="prev">← Back</button><button id="play">▶ Spanish</button><button id="english">▶ English</button><button id="next">Next →</button></nav>
 <p id="hint" hidden>Hover over or tap a word to hear its meaning.</p>
 </main>
-<script src="examples.js"></script>
-<script src="app.js"></script>
+<script src="examples.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </html>

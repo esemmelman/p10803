@@ -6,12 +6,14 @@ const bar = get("progress");
 bar.max = examples.length;
 get("#count").textContent = examples.length + " sentences";
 let index = 0;
-let spanish;
+const player = new Audio();
+let english;
 let timer;
 let current;
 
 function speak(text, lang) {
   clearTimeout(timer);
+  player.pause();
   if (!synth) {
     hint.textContent = "Speech is unavailable in this browser.";
     return;
@@ -34,13 +36,20 @@ function speak(text, lang) {
 
 function replay() {
   get("output").textContent = "";
-  speak(spanish,"es-ES");
+  clearTimeout(timer);
+  current = null;
+  synth?.cancel();
+  player.currentTime = 0;
+  player.play().catch(error => {
+    if (error.name !== "AbortError") hint.textContent = "Spanish audio unavailable. Try replaying it.";
+  });
 }
 
 function show(i) {
   index = i;
-  const [es,en] = examples[i].split("/");
-  spanish = es.replace("*","").replaceAll("|"," ");
+  const [es,en,translation] = examples[i].split("/");
+  english = translation;
+  player.src = "audio/" + i + ".mp3";
   const meanings = en.split("|");
   sentence.replaceChildren();
   es.slice(0,-1).split("|").forEach((part,j) => {
@@ -74,6 +83,10 @@ get("#start").onclick = () => {
   show(0);
 };
 get("#play").onclick = replay;
+get("#english").onclick = () => {
+  get("output").textContent = "";
+  speak(english, "en-US");
+};
 get("#prev").onclick = () => show(index-1);
 get("#next").onclick = () => show((index+1)%examples.length);
 window.onkeydown = e => {
@@ -81,4 +94,4 @@ window.onkeydown = e => {
   if (e.key === "ArrowRight") get("#next").click();
   if (e.key === "ArrowLeft") get("#prev").click();
 };
-window.onpagehide = () => synth?.cancel();
+window.onpagehide = () => { player.pause(); synth?.cancel(); };
