@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish sentences · Page 108</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ec;color:#173d37;font:600 18px system-ui;display:grid;min-height:100svh;place-items:center}
+main{width:min(94%,1300px);padding:24px 0;text-align:center}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{padding:0 1%;font-size:16px}
+progress{width:98%;height:9px;accent-color:#107365;margin:14px auto 24px}
+section{background:white;border:1px solid #dddcd1;border-radius:30px;min-height:51svh;display:grid;align-content:center;padding:4%;box-shadow:0 6px 0 #e7e5db}
+h1,#sentence{font:bold clamp(42px,6.8vw,104px)/1.4 Georgia,serif;margin:0;overflow-wrap:anywhere}
+button{font:inherit;color:white;background:#12675b;border:0;border-radius:40px;padding:16px clamp(12px,3vw,40px);cursor:pointer}
+button:hover{background:#104a42}
+button:disabled{opacity:.35;cursor:default}
+#sentence button{font:inherit;color:inherit;padding:0 .035em;background:transparent;border-radius:.12em;line-height:1.1;max-width:100%;vertical-align:baseline}
+#sentence .target{background:#ffe186}
+#sentence button:is(:hover,:focus-visible){color:#00685d;text-decoration:underline;text-decoration-thickness:.055em}
+output{display:block;font-size:clamp(26px,3vw,44px);min-height:1.6em;margin-top:24px;color:#12675b}
+nav{margin:24px auto 0;max-width:680px}
+[hidden]{display:none}
+p{font-weight:400}
+@media(max-width:540px){nav,header{font-size:14px}p{font-size:16px}}
+</style>
+<main>
+<header><span>Spanish · Page 108</span><span id="count"></span></header>
+<progress value="0"></progress>
+<section>
+<div id="intro"><h1 lang="es">Arte y música</h1><p>Listen in Spanish. Hover over or tap any word to hear it in English.</p><button id="start">▶ Start practice</button></div>
+<div id="lesson" hidden><div id="sentence" lang="es"></div><output></output></div>
+</section>
+<nav hidden><button id="prev">← Back</button><button id="play">▶ Replay</button><button id="next">Next →</button></nav>
+<p id="hint" hidden>Hover over or tap a word to hear its meaning.</p>
+</main>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</html>
